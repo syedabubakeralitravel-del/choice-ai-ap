@@ -473,23 +473,44 @@
       });
     }
 
-    async function realShare(idx, target) {
-      const p = filteredProducts[idx];
-      const webhook = document.getElementById('apiWebhook').value.trim();
-      const text = `✨ *${p.name}*\n💰 Offer Price: ₹${p.sale} (MRP ₹${p.mrp})\n🏷️ ${p.category} | Code: ${p.barcode}`.replace(/\\n/g, '\n');
-      totalShares++; updateStats();
-      if (webhook) {
-        try {
-          const r = await fetch(webhook, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ target, product: p, text }) });
-          if (r.ok) { showToast('Live Webhook Sent', `Posted "${p.name}" to ${target}`); addLog('WEBHOOK OK', `Sent <b>${p.name}</b> to ${target}`); return; }
-        } catch (e) {}
-      }
-      if (navigator.share) { try { await navigator.share({ title: p.name, text }); return; } catch (e) {} }
-      navigator.clipboard?.writeText(text);
-      if (target === 'WhatsApp') window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-      showToast(target === 'WhatsApp' ? 'Opening WhatsApp' : 'Caption Copied', 'Ready to post!');
-    }
+   async function realShare(idx, target) {
+  const p = filteredProducts[idx];
+  if (!p) return;
+  const webhook = document.getElementById('apiWebhook').value.trim();
+  const disc = p.mrp > p.sale ? Math.round(((p.mrp - p.sale) / p.mrp) * 100) : 0;
+  const text = `✨ *${p.name}*\n💰 Offer Price: ₹${p.sale} (MRP ₹${p.mrp}${disc ? ` • ${disc}% OFF` : ''})\n🏷️ ${p.category} | Code: ${p.barcode}\n📲 Order karne ke liye reply karein!`;
 
+  totalShares++;
+  updateStats();
+
+  // 1. Pehle text clipboard par copy karein (backup)
+  try { await navigator.clipboard.writeText(text); } catch (e) {}
+
+  // 2. Agar Make.com Webhook saved hai toh background mein bhejein
+  if (webhook) {
+    fetch(webhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ target, product: p, text })
+    }).then(r => {
+      if (r.ok) addLog('WEBHOOK OK', `Sent <b>${p.name}</b> to ${target}`);
+    }).catch(() => {});
+  }
+
+  // 3. Direct WhatsApp open karein (bina popup block ke)
+  if (target === 'WhatsApp') {
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.location.href = waUrl; // Direct redirect/open - phone aur PC dono par kaam karta hai
+    showToast('Opening WhatsApp', 'Message ready hai!');
+    return;
+  }
+
+  // 4. Instagram ke liye caption copy karke toast dikhayein
+  if (navigator.share) {
+    try { await navigator.share({ title: p.name, text }); return; } catch (e) {}
+  }
+  showToast('Caption Copied!', 'Ab Instagram par paste karke post karein.');
+}
     function renderContacts() {
       document.getElementById('contactsList').innerHTML = contacts.map(c => `
         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800">
