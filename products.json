@@ -5,39 +5,94 @@
   },
   "products": [
     {
-      "name": "Christmas Tree Decorative (4 ft)",
-      "price": 799,
-      "mrp": 1199,
+      "barcode": "CB1001",
+      "name": "Cotton Pillow Cover Set (2 pcs)",
+      "category": "Pillow Covers",
+      "price": 249,
+      "mrp": 399,
       "in_stock": true,
-      "discount": "33% off"
+      "discount": "38% off"
     },
     {
-      "name": "Christmas Tree Decorative (6 ft)",
-      "price": 1499,
-      "mrp": 2199,
-      "in_stock": true,
-      "discount": "32% off"
-    },
-    {
-      "name": "Cotton Bedsheet (Double)",
-      "price": 649,
-      "mrp": 999,
-      "in_stock": true,
-      "discount": "35% off"
-    },
-    {
-      "name": "Door Curtains Set (2 pcs)",
+      "barcode": "CB1002",
+      "name": "Door Curtain Set (2 pcs)",
+      "category": "Curtains",
       "price": 549,
       "mrp": 899,
       "in_stock": true,
       "discount": "39% off"
     },
     {
-      "name": "Velvet Sofa Cover Set (5 Seater)",
+      "barcode": "CB1003",
+      "name": "Double Bed Cotton Bedsheet",
+      "category": "Bedsheets",
+      "price": 649,
+      "mrp": 999,
+      "in_stock": true,
+      "discount": "35% off"
+    },
+    {
+      "barcode": "CB1004",
+      "name": "Velvet Sofa Cover (5 Seater)",
+      "category": "Sofa Covers",
       "price": 1299,
       "mrp": 1899,
-      "in_stock": false,
+      "in_stock": true,
       "discount": "32% off"
+    },
+    {
+      "barcode": "CB1005",
+      "name": "Dining Table Cover (6 Seater)",
+      "category": "Dining Table Covers",
+      "price": 499,
+      "mrp": 799,
+      "in_stock": true,
+      "discount": "38% off"
+    },
+    {
+      "barcode": "CB1006",
+      "name": "Anti-Skid Floor Mat",
+      "category": "Mats",
+      "price": 299,
+      "mrp": 499,
+      "in_stock": true,
+      "discount": "40% off"
+    },
+    {
+      "barcode": "CB1007",
+      "name": "Peel & Stick Wall Roll",
+      "category": "Wallpapers",
+      "price": 349,
+      "mrp": 599,
+      "in_stock": true,
+      "discount": "42% off"
+    },
+    {
+      "barcode": "CB1008",
+      "name": "AC / Winter Blanket",
+      "category": "Blankets",
+      "price": 999,
+      "mrp": 1599,
+      "in_stock": true,
+      "discount": "38% off"
+    },
+    {
+      "barcode": "CB1009",
+      "name": "Return Gift Pack",
+      "category": "Return Gifts",
+      "price": 149,
+      "mrp": 249,
+      "in_stock": true,
+      "discount": "40% off"
+    },
+    {
+      "barcode": "CB1010",
+      "name": "Empty Dry Fruit Gift Box",
+      "category": "Dry Fruit Boxes",
+      "price": 199,
+      "mrp": 299,
+      "in_stock": true,
+      "discount": "33% off"
     }
   ]
 }
