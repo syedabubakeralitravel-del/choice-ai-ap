@@ -1,0 +1,43 @@
+{
+  "store": {
+    "name": "Choice Bazar",
+    "location": "Taranagar, Sri Lingampally, Hyderabad"
+  },
+  "products": [
+    {
+      "name": "Christmas Tree Decorative (4 ft)",
+      "price": 799,
+      "mrp": 1199,
+      "in_stock": true,
+      "discount": "33% off"
+    },
+    {
+      "name": "Christmas Tree Decorative (6 ft)",
+      "price": 1499,
+      "mrp": 2199,
+      "in_stock": true,
+      "discount": "32% off"
+    },
+    {
+      "name": "Cotton Bedsheet (Double)",
+      "price": 649,
+      "mrp": 999,
+      "in_stock": true,
+      "discount": "35% off"
+    },
+    {
+      "name": "Door Curtains Set (2 pcs)",
+      "price": 549,
+      "mrp": 899,
+      "in_stock": true,
+      "discount": "39% off"
+    },
+    {
+      "name": "Velvet Sofa Cover Set (5 Seater)",
+      "price": 1299,
+      "mrp": 1899,
+      "in_stock": false,
+      "discount": "32% off"
+    }
+  ]
+}
